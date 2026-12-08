@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Caiste</title>
+<meta name="claude:search" content="Página de broma con fondo negro donde la palabra CAISTE aparece una y otra vez en muchos tamaños y posiciones hasta llenar toda la pantalla. Parecido a un meme de 'caíste'.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root { --bg:#000; box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
+  html { scroll-padding-top:env(safe-area-inset-top,0px); }
+  html,body { height:100%; margin:0; background:var(--bg); overflow:hidden; }
+  #stage { position:fixed; inset:0; overflow:hidden; }
+  .w { position:absolute; white-space:nowrap; user-select:none; text-transform:uppercase;
+       font-family:"Impact","Arial Black","Helvetica Neue",Arial,sans-serif; font-weight:900;
+       line-height:1; transform:translate(-50%,-50%) scale(.2); opacity:0;
+       animation:pop .35s ease-out forwards; }
+  .main { z-index:5; }
+  @keyframes pop { to { transform:translate(-50%,-50%) scale(1) rotate(var(--r,0deg)); opacity:1; } }
+  @media (prefers-reduced-motion: reduce){ .w{ animation-duration:.01s; } }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var colors=['#ffffff','#ffffff','#ffffff','#ff2a2a','#ff2a2a','#ffe600','#bdbdbd'];
+  var MAX=70, count=0;
+  function add(opts){
+    var el=document.createElement('div');
+    el.className='w'+(opts.main?' main':'');
+    el.textContent='Caiste';
+    el.style.left=opts.x+'%'; el.style.top=opts.y+'%';
+    el.style.fontSize=opts.size;
+    el.style.color=opts.color;
+    el.style.setProperty('--r',opts.rot+'deg');
+    el.style.opacity=0;
+    stage.appendChild(el);
+    count++;
+    if(count>MAX){ var old=stage.querySelector('.w:not(.main)'); if(old){ old.remove(); count--; } }
+  }
+  // big centered word first
+  add({main:true,x:50,y:50,size:'clamp(64px,21vw,420px)',color:'#fff',rot:0});
+  var n=0;
+  function tick(){
+    var big=Math.random()<0.18;
+    var size=big ? (6+Math.random()*10)+'vw' : (2+Math.random()*4.5)+'vw';
+    add({x:Math.random()*100,y:Math.random()*100,size:size,
+         color:colors[Math.floor(Math.random()*colors.length)],
+         rot:(Math.random()*30-15)});
+    n++;
+    var delay=Math.max(35,420-n*14);   // starts slow, speeds up
+    setTimeout(tick,delay);
+  }
+  setTimeout(tick,900);
+})();
+</script>
+</body>
+</html>
